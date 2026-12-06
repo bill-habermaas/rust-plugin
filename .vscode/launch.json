@@ -1,0 +1,92 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "Debug: list",
+      "cargo": {
+        "args": [
+          "build",
+          "--package=plugin-cli",
+          "--bin=plugin-cli"
+        ],
+        "filter": {
+          "name": "plugin-cli",
+          "kind": "bin"
+        }
+      },
+      "args": [
+        "list"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "Debug: run upper",
+      "cargo": {
+        "args": [
+          "build",
+          "--package=plugin-cli",
+          "--bin=plugin-cli"
+        ],
+        "filter": {
+          "name": "plugin-cli",
+          "kind": "bin"
+        }
+      },
+      "args": [
+        "run",
+        "upper",
+        "hello",
+        "world"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "Debug: greet (dynamic lib, Linux)",
+      "preLaunchTask": "build",
+      "cargo": {
+        "args": [
+          "build",
+          "--package=plugin-cli",
+          "--bin=plugin-cli"
+        ],
+        "filter": {
+          "name": "plugin-cli",
+          "kind": "bin"
+        }
+      },
+      "args": [
+        "--lib",
+        "${workspaceFolder}/target/debug/libgreeter.so",
+        "--set",
+        "text.suffix=!",
+        "run",
+        "greet",
+        "Ada"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "Debug: pluginkit unit tests",
+      "cargo": {
+        "args": [
+          "test",
+          "--no-run",
+          "--package=pluginkit"
+        ],
+        "filter": {
+          "name": "pluginkit",
+          "kind": "lib"
+        }
+      },
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

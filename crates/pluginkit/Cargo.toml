@@ -1,0 +1,9 @@
+[package]
+name = "pluginkit"
+version.workspace = true
+edition.workspace = true
+description = "Plugin trait, IoC container and built-in plugins"
+
+[dependencies]
+inventory = "0.3"
+libloading = "0.8"

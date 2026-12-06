@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "cargo",
+      "command": "build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$rustc"
+      ]
+    },
+    {
+      "label": "test",
+      "type": "cargo",
+      "command": "test",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$rustc"
+      ]
+    },
+    {
+      "label": "clippy",
+      "type": "cargo",
+      "command": "clippy",
+      "args": [
+        "--all-targets"
+      ],
+      "problemMatcher": [
+        "$rustc"
+      ]
+    },
+    {
+      "label": "run: list",
+      "type": "cargo",
+      "command": "run",
+      "args": [
+        "-p",
+        "plugin-cli",
+        "--",
+        "list"
+      ],
+      "problemMatcher": [
+        "$rustc"
+      ]
+    },
+    {
+      "label": "run: greet (dynamic, Linux)",
+      "type": "shell",
+      "dependsOn": "build",
+      "command": "cargo run -p plugin-cli -- --lib target/debug/libgreeter.so --set text.suffix=! run greet Ada",
+      "problemMatcher": [
+        "$rustc"
+      ]
+    }
+  ]
+}

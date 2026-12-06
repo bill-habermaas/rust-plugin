@@ -1,0 +1,11 @@
+[package]
+name = "greeter-plugin"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "greeter"
+crate-type = ["cdylib"]
+
+[dependencies]
+pluginkit = { path = "../../crates/pluginkit" }

@@ -1,0 +1,8 @@
+[package]
+name = "plugin-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+pluginkit = { path = "../pluginkit" }
+clap = { version = "4", features = ["derive"] }
